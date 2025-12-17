@@ -167,11 +167,10 @@ function validateForm() {
     let isValid = true;
     const name = document.getElementById('name').value.trim();
     const email = document.getElementById('email').value.trim();
-    const subject = document.getElementById('subject').value.trim();
     const message = document.getElementById('message').value.trim();
     
     // Clear previous errors
-    ['name', 'email', 'subject', 'message'].forEach(clearError);
+    ['name', 'email', 'message'].forEach(clearError);
     
     // Validate name
     if (name === '') {
@@ -191,15 +190,6 @@ function validateForm() {
         isValid = false;
     }
     
-    // Validate subject
-    if (subject === '') {
-        showError('subject', 'Please enter a subject');
-        isValid = false;
-    } else if (subject.length < 3) {
-        showError('subject', 'Subject must be at least 3 characters');
-        isValid = false;
-    }
-    
     // Validate message
     if (message === '') {
         showError('message', 'Please enter your message');
@@ -213,7 +203,7 @@ function validateForm() {
 }
 
 // Real-time validation on input
-['name', 'email', 'subject', 'message'].forEach(fieldId => {
+['name', 'email', 'message'].forEach(fieldId => {
     const field = document.getElementById(fieldId);
     
     field.addEventListener('input', () => {
@@ -236,13 +226,6 @@ function validateForm() {
                     showError(fieldId, 'Please enter your email');
                 } else if (!validateEmail(value)) {
                     showError(fieldId, 'Please enter a valid email address');
-                }
-                break;
-            case 'subject':
-                if (value === '') {
-                    showError(fieldId, 'Please enter a subject');
-                } else if (value.length < 3) {
-                    showError(fieldId, 'Subject must be at least 3 characters');
                 }
                 break;
             case 'message':
@@ -292,7 +275,7 @@ const observer = new IntersectionObserver((entries) => {
 }, observerOptions);
 
 // Observe all sections and cards for animation
-document.querySelectorAll('.section, .project-card, .skills-category, .about-detail, .contact-item').forEach(el => {
+document.querySelectorAll('.section, .project-card, .skills-category, .about-detail, .contact-item, .education-card').forEach(el => {
     el.style.opacity = '0';
     el.style.transform = 'translateY(20px)';
     el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';

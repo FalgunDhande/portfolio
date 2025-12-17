@@ -397,6 +397,89 @@ button {
 }
 
 /* ===========================================
+   Education Section
+   =========================================== */
+.education {
+    background: var(--bg-primary);
+}
+
+.education-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.education-card {
+    background: var(--bg-secondary);
+    padding: 40px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    text-align: center;
+    transition: all var(--transition-fast);
+}
+
+.education-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+.education-icon {
+    font-size: 3rem;
+    color: var(--accent-primary);
+    margin-bottom: 20px;
+}
+
+.education-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.education-subtitle {
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+.education-subjects {
+    text-align: left;
+}
+
+.education-subjects h4 {
+    font-size: 0.9rem;
+    color: var(--accent-primary);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.education-subjects ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.education-subjects li {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    padding-left: 16px;
+    position: relative;
+}
+
+.education-subjects li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 6px;
+    background: var(--accent-primary);
+    border-radius: 50%;
+}
+
+/* ===========================================
    About Section
    =========================================== */
 .about {
@@ -588,14 +671,14 @@ button {
 /* ===========================================
    Skills Section
    =========================================== */
-.skills {
-    background: var(--bg-secondary);
-}
-
 .skills-container {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 32px;
+}
+
+.skills {
+    background: var(--bg-secondary);
 }
 
 .skills-category {
@@ -1008,6 +1091,10 @@ button {
     }
     
     .skills-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .education-grid {
         grid-template-columns: 1fr;
     }
     
@@ -1084,6 +1171,10 @@ button {
     }
     
     .projects-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .skills-container {
         grid-template-columns: 1fr;
     }
     
